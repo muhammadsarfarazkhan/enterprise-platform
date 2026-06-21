@@ -1,0 +1,14 @@
+process.env.NODE_ENV = process.env.NODE_ENV ?? 'test';
+process.env.PORT = process.env.PORT ?? '4000';
+process.env.DATABASE_URL = process.env.DATABASE_URL ?? 'postgresql://enterprise:enterprise@localhost:5432/enterprise_platform?schema=public';
+process.env.DIRECT_URL = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+process.env.REDIS_URL = process.env.REDIS_URL ?? 'redis://localhost:6379';
+process.env.JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET ?? 'test-access-secret-must-be-at-least-32-characters';
+process.env.JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET ?? 'test-refresh-secret-must-be-at-least-32-characters';
+process.env.CORS_ORIGINS = process.env.CORS_ORIGINS ?? 'http://localhost:3000';
+process.env.STORAGE_DRIVER = process.env.STORAGE_DRIVER ?? 'local';
+process.env.PUBLIC_FILE_BASE_URL = process.env.PUBLIC_FILE_BASE_URL ?? 'http://localhost:4000/files';
+process.env.PAYMENT_DEFAULT_PROVIDER = process.env.PAYMENT_DEFAULT_PROVIDER ?? 'local';
+process.env.EMAIL_PROVIDER = process.env.EMAIL_PROVIDER ?? 'console';
+process.env.SMS_PROVIDER = process.env.SMS_PROVIDER ?? 'console';
+process.env.PUSH_PROVIDER = process.env.PUSH_PROVIDER ?? 'none';

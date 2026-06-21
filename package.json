@@ -1,0 +1,36 @@
+{
+  "name": "enterprise-platform",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@latest",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @enterprise/database db:generate",
+    "db:migrate": "pnpm --filter @enterprise/database db:migrate",
+    "db:seed": "pnpm --filter @enterprise/database db:seed",
+    "docker:dev": "docker compose -f infra/docker/docker-compose.dev.yml up --build",
+    "db:deploy": "pnpm --filter @enterprise/database db:deploy",
+    "test:e2e": "pnpm --filter e2e-tests test",
+    "test:backend:e2e": "pnpm --filter backend-api test:e2e",
+    "test:tenant": "pnpm --filter backend-api test:tenant",
+    "preflight": "bash scripts/preflight-production.sh",
+    "smoke": "bash scripts/smoke-test.sh",
+    "security:headers": "bash scripts/security-headers-check.sh",
+    "load:k6": "k6 run scripts/load-test-k6.js",
+    "db:backup": "bash scripts/backup-postgres.sh",
+    "db:restore": "bash scripts/restore-postgres.sh",
+    "test:product-flows": "pnpm --filter backend-api test:e2e test/product-completion.e2e-spec.ts && pnpm --filter e2e-tests test tests/phase5-product-flows.spec.ts"
+  },
+  "devDependencies": {
+    "turbo": "latest",
+    "typescript": "latest",
+    "prettier": "latest",
+    "eslint": "latest",
+    "@types/node": "latest"
+  }
+}

@@ -1,0 +1,34 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  namespace: enterprise-platform
+spec:
+  schedule: "0 2 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: pg-backup
+              image: postgres:16
+              envFrom:
+                - secretRef:
+                    name: enterprise-platform-secrets
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -euo pipefail
+                  TS=$(date -u +%Y%m%dT%H%M%SZ)
+                  pg_dump "$DATABASE_URL" --format=custom --no-owner --no-acl --file="/backup/enterprise-platform-$TS.dump"
+                  sha256sum "/backup/enterprise-platform-$TS.dump" > "/backup/enterprise-platform-$TS.dump.sha256"
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backup
+          volumes:
+            - name: backup-volume
+              persistentVolumeClaim:
+                claimName: postgres-backups-pvc

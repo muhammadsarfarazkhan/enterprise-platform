@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@enterprise/ui": [
+        "packages/ui/src"
+      ],
+      "@enterprise/types": [
+        "packages/types/src"
+      ],
+      "@enterprise/validation": [
+        "packages/validation/src"
+      ],
+      "@enterprise/permissions": [
+        "packages/permissions/src"
+      ],
+      "@enterprise/utils": [
+        "packages/utils/src"
+      ],
+      "@enterprise/api-client": [
+        "packages/api-client/src"
+      ],
+      "@enterprise/config": [
+        "packages/config/src"
+      ]
+    }
+  }
+}

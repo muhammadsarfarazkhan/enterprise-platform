@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-platform-config
+data:
+  NODE_ENV: production
+  PORT: "4000"
+  JWT_ACCESS_EXPIRES_IN: 15m
+  JWT_REFRESH_EXPIRES_IN: 30d
+  PAYMENT_DEFAULT_PROVIDER: stripe
+  STORAGE_DRIVER: s3
+  EMAIL_PROVIDER: smtp
+  SMS_PROVIDER: twilio
+  PUSH_PROVIDER: expo
+  LOG_LEVEL: info
+  METRICS_ENABLED: "true"

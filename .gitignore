@@ -1,0 +1,13 @@
+node_modules
+.pnpm-store
+.env
+.env.local
+.env.*.local
+dist
+build
+.next
+.expo
+coverage
+.DS_Store
+*.log
+.github

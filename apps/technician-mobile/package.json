@@ -1,0 +1,30 @@
+{
+  "name": "technician-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@enterprise/api-client": "workspace:*",
+    "@react-navigation/native": "latest",
+    "@react-navigation/native-stack": "latest",
+    "@tanstack/react-query": "latest",
+    "expo": "latest",
+    "expo-image-picker": "latest",
+    "expo-location": "latest",
+    "react": "latest",
+    "react-native": "latest",
+    "react-native-safe-area-context": "latest",
+    "react-native-screens": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "typescript": "latest"
+  }
+}
